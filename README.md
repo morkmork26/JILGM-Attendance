@@ -1,6 +1,6 @@
 # FlockTrack
 
-**Offline-first PWA for church attendance tracking. QR scan, Quick Tap, and Search check-in. Google Sheets backend via Apps Script.**
+**Offline-first PWA for church attendance tracking. QR scan and Quick Tap check-in with member search. Google Sheets backend via Apps Script.**
 
 [![PWA](https://img.shields.io/badge/PWA-Offline--First-6c63ff?style=flat-square&logo=pwa)](https://morkmork26.github.io/JILGM-Attendance/)
 [![Backend](https://img.shields.io/badge/Backend-Google%20Apps%20Script-0ea5e9?style=flat-square&logo=google)](https://developers.google.com/apps-script)
@@ -30,8 +30,7 @@ A Progressive Web App that runs entirely in the browser, uses Google Sheets as a
 | Feature | Description |
 |---------|-------------|
 | **QR Scan Check-In** | Camera scans member's personal QR code for instant check-in |
-| **Quick Tap** | Photo grid of members - tap to check in |
-| **Search** | Type name to find and check in |
+| **Quick Tap** | Tap a photo to check in, or use Search to filter the grid by name |
 | **Offline-First** | Check-ins save to IndexedDB, sync when back online |
 | **Real-Time Sync** | Background sync with Google Sheets every 10 seconds |
 | **Device Access Control** | Admin approval system for usher devices |

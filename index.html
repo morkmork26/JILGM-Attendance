@@ -228,6 +228,10 @@ body.light{--navg-bg:rgba(255,255,255,0.58);--navg-bd:rgba(255,255,255,0.75);--n
 .fd-opt.zero:not([aria-selected="true"]){opacity:0.55}
 .fd-sep{height:1px;margin:4px 8px;background:var(--card-border)}
 @media(prefers-reduced-motion:reduce){.fd-pop,.fd-pop.show,.fd-pop.up,.fd-chev,.fd-btn{transition:none}.fd-pop,.fd-pop.up{transform:none}}
+.tap-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.tap-tools .filter-count{margin:0}
+.tap-search{margin-bottom:12px}
+.avatar-grid.is-searching .name{white-space:normal;overflow-wrap:anywhere}
 .filter-count{font-size:12px;color:var(--text-secondary);margin-bottom:12px}
 .input-group{position:relative;margin-bottom:20px}
 .input-group input,.input-group textarea{width:100%;padding:14px 16px;background:var(--card);border:1.5px solid var(--border-ui);border-radius:14px;font-size:15px;transition:border-color 0.2s,box-shadow 0.2s}
@@ -239,8 +243,6 @@ body.light{--navg-bg:rgba(255,255,255,0.58);--navg-bd:rgba(255,255,255,0.75);--n
 .input-group input:focus,.input-group select:focus,.input-group textarea:focus{border-bottom-color:var(--accent)}
 .input-group label{position:absolute;left:16px;top:14px;font-size:14px;color:var(--text-secondary);transition:all 0.2s;pointer-events:none}
 .input-group input:focus~label,.input-group input:not(:placeholder-shown)~label,.input-group select:focus~label,.input-group textarea:focus~label,.input-group textarea:not(:placeholder-shown)~label{top:-8px;left:12px;font-size:11px;color:var(--accent)}
-.input-group .search-icon{position:absolute;right:16px;top:14px}
-.input-group .search-icon svg{width:18px;height:18px;stroke:var(--text-secondary)}
 .btn{padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;transition:all 0.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{transform:scale(0.97)}
 .btn-primary{background:var(--fill-a);color:var(--on-fill);box-shadow:var(--sh-1)}
@@ -433,9 +435,6 @@ body.light{--toast-bg:#1f232b;--toast-fg:#f6f4ee;--toast-bd:#1f232b;--toast-mute
 .qr-overlay .result .icon svg{width:48px;height:48px}
 .qr-overlay .result h3{text-shadow:0 2px 8px rgba(0,0,0,0.3)}
 .qr-overlay .result p{color:var(--text-secondary);text-shadow:0 1px 4px rgba(0,0,0,0.2)}
-.search-results{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.search-result-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--card-border);border-radius:12px;cursor:pointer;transition:all 0.2s}
-.search-result-item:active{transform:scale(0.97)}
 .visitor-card{border:2px dashed var(--card-border);border-radius:var(--radius);padding:20px;text-align:center;cursor:pointer;transition:all 0.2s;margin-top:12px}
 .visitor-card:active{transform:scale(0.97)}
 .visitor-card svg{width:32px;height:32px;stroke:var(--text-secondary);margin-bottom:8px}
@@ -623,10 +622,9 @@ body.light{--toast-bg:#1f232b;--toast-fg:#f6f4ee;--toast-bd:#1f232b;--toast-mute
 <span style="background:var(--fill-a);color:var(--on-fill);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600" id="occasionLabel"></span>
 </div>
 <div class="mode-pills" id="modePills">
-<div class="pill-slider" id="pillSlider" style="width:33.33%;transform:translateX(100%)"></div>
+<div class="pill-slider" id="pillSlider" style="width:50%;transform:translateX(100%)"></div>
 <div class="mode-pill" data-mode="qr">QR Scan</div>
 <div class="mode-pill active" data-mode="tap">Quick Tap</div>
-<div class="mode-pill" data-mode="search">Search</div>
 </div>
 
 <div id="modeQR" style="display:none">
@@ -649,39 +647,25 @@ body.light{--toast-bg:#1f232b;--toast-fg:#f6f4ee;--toast-bd:#1f232b;--toast-mute
 
 <div id="modeTap">
 <div class="filter-bar">
-<button type="button" class="fd-btn" id="tapMinistryBtn" data-fd-mode="tap" data-fd-dim="ministry" aria-haspopup="listbox" aria-expanded="false"><span class="fd-lbl">All Ministries</span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<button type="button" class="fd-btn" id="tapOutreachBtn" data-fd-mode="tap" data-fd-dim="outreach" aria-haspopup="listbox" aria-expanded="false"><span class="fd-lbl">All Outreaches</span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type="button" class="fd-btn" id="tapMinistryBtn" data-fd-dim="ministry" aria-haspopup="listbox" aria-expanded="false"><span class="fd-lbl">All Ministries</span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type="button" class="fd-btn" id="tapOutreachBtn" data-fd-dim="outreach" aria-haspopup="listbox" aria-expanded="false"><span class="fd-lbl">All Outreaches</span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="fd-pair">
 <div class="toggle-pills">
 <div class="toggle-pill active" data-show="all">All</div>
 <div class="toggle-pill" data-show="nothere">Not Here</div>
 </div>
-<button type="button" class="fd-btn fd-icon" id="tapClassBtn" data-fd-mode="tap" data-fd-dim="cls" aria-haspopup="listbox" aria-expanded="false" aria-label="Group filter: All"><span class="fd-dot" aria-hidden="true"></span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<button type="button" class="fd-btn fd-icon" id="tapClassBtn" data-fd-dim="cls" aria-haspopup="listbox" aria-expanded="false" aria-label="Group filter: All"><span class="fd-dot" aria-hidden="true"></span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
 </div>
-<div class="filter-count" id="tapCount">Showing 0 members</div>
+<div class="tap-tools">
+<div class="filter-count" id="tapCount" aria-live="polite">Showing 0 members</div>
+<button type="button" class="fd-btn" id="tapSearchBtn" aria-expanded="false" aria-controls="tapSearchField"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>Search</button>
+</div>
+<div class="input-group tap-search" id="tapSearchField" hidden>
+<input type="text" id="tapSearchInput" placeholder=" " autocomplete="off" enterkeyhint="search">
+<label for="tapSearchInput">Search member name…</label>
+</div>
 <div class="avatar-grid" id="avatarGrid"></div>
-</div>
-
-<div id="modeSearch" style="display:none">
-<div class="filter-bar">
-<button type="button" class="fd-btn" id="searchMinistryBtn" data-fd-mode="search" data-fd-dim="ministry" aria-haspopup="listbox" aria-expanded="false"><span class="fd-lbl">All Ministries</span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<button type="button" class="fd-btn" id="searchOutreachBtn" data-fd-mode="search" data-fd-dim="outreach" aria-haspopup="listbox" aria-expanded="false"><span class="fd-lbl">All Outreaches</span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="fd-pair">
-<div class="toggle-pills">
-<div class="toggle-pill active" data-show="all">All</div>
-<div class="toggle-pill" data-show="nothere">Not Here</div>
-</div>
-<button type="button" class="fd-btn fd-icon" id="searchClassBtn" data-fd-mode="search" data-fd-dim="cls" aria-haspopup="listbox" aria-expanded="false" aria-label="Group filter: All"><span class="fd-dot" aria-hidden="true"></span><svg class="fd-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-</div>
-</div>
-<div class="input-group">
-<input type="text" id="searchInput" placeholder=" " autocomplete="off">
-<label>Search member name...</label>
-<div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
-</div>
-<div class="search-results" id="searchResults"></div>
-
 </div>
 </div>
 
@@ -857,7 +841,7 @@ body.light{--toast-bg:#1f232b;--toast-fg:#f6f4ee;--toast-bd:#1f232b;--toast-mute
 </div>
 <div class="settings-section">
 <h4>About</h4>
-<div class="settings-row"><div><div class="label">FlockTrack</div><div class="sublabel" id="appVersionLabel">v1.9.11</div></div><span class="feature-toggle" style="font-size:11px;color:var(--accent);cursor:pointer" id="whatsNewBtn">What's New</span></div>
+<div class="settings-row"><div><div class="label">FlockTrack</div><div class="sublabel" id="appVersionLabel">v1.9.12</div></div><span class="feature-toggle" style="font-size:11px;color:var(--accent);cursor:pointer" id="whatsNewBtn">What's New</span></div>
 
 </div>
 </div>
@@ -1387,20 +1371,19 @@ document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=
 function switchMode(mode){
 qtHidePop();if(typeof ciClose==='function')ciClose(false);currentMode=mode;
 document.querySelectorAll('.mode-pill').forEach((p,i)=>{p.classList.toggle('active',p.dataset.mode===mode)});
-const idx=['qr','tap','search'].indexOf(mode);
+const idx=['qr','tap'].indexOf(mode);
 document.getElementById('pillSlider').style.transform=`translateX(${idx*100}%)`;
 document.getElementById('modeQR').style.display=mode==='qr'?'block':'none';
 document.getElementById('modeTap').style.display=mode==='tap'?'block':'none';
-document.getElementById('modeSearch').style.display=mode==='search'?'block':'none';
 if(mode==='qr')startQR();else if(qrScanner){try{qrScanner.stop()}catch(e){}}
 if(mode==='tap')renderAvatarGrid();
 }
 document.querySelectorAll('.mode-pill').forEach(p=>p.addEventListener('click',()=>switchMode(p.dataset.mode)));
 
 (function(){
-const modes=['qr','tap','search'];
+const modes=['qr','tap'];
 const tabs=['tabCheckin','tabMembers','tabReports','tabSettings'];
-const modeEl={qr:'modeQR',tap:'modeTap',search:'modeSearch'};
+const modeEl={qr:'modeQR',tap:'modeTap'};
 const content=document.querySelector('.content');
 const slider=document.getElementById('pillSlider');
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1592,9 +1575,9 @@ if(typeof Html5Qrcode!=='undefined')startQRScanner();
 }).catch(()=>{
 if(selectedCameraId){selectedCameraId='';localStorage.removeItem('jilgm_cameraId');
 navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(stream=>{earlyStream=stream;vid.srcObject=stream;loadCameras();if(typeof Html5Qrcode!=='undefined')startQRScanner()}).catch(()=>{
-el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:13px;padding:20px;text-align:center">Camera not available. Try Quick Tap or Search mode.</div>'})
+el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:13px;padding:20px;text-align:center">Camera not available. Try Quick Tap.</div>'})
 }else{
-el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:13px;padding:20px;text-align:center">Camera not available. Try Quick Tap or Search mode.</div>'}
+el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:13px;padding:20px;text-align:center">Camera not available. Try Quick Tap.</div>'}
 });
 }
 async function startQRScanner(){
@@ -1616,7 +1599,7 @@ if(track){const caps=track.getCapabilities&&track.getCapabilities();if(caps&&cap
 }
 }).catch(()=>{
 if(selectedCameraId){selectedCameraId='';localStorage.removeItem('jilgm_cameraId');startQRScanner();return}
-el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:13px;padding:20px;text-align:center">Camera not available. Try Quick Tap or Search mode.</div>';
+el.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);font-size:13px;padding:20px;text-align:center">Camera not available. Try Quick Tap.</div>';
 });
 }
 function startQR(){
@@ -1773,16 +1756,16 @@ document.getElementById('counterBadge').textContent=`${checked}/${total}`;
 updateDesktopWelcome();
 }
 
-// === CHECK-IN FILTER DROPDOWNS (Quick Tap + Search) ===
+// === QUICK TAP FILTERS ===
 // Group menu uses the shared memberGroup() classifier and MG_BASE labels, same as the Members tab chips.
 // Outreach members (memberGroup 'o:<Outreach>') only match "All" in the group menu; narrow them with the Outreach menu.
 const CI_DIMS=['ministry','outreach','cls'];
-const CI_KEY=(mode,dim)=>'jilgm_'+mode+'_'+(dim==='cls'?'group':dim)+'_filter';
+const CI_KEY=dim=>'jilgm_tap_'+(dim==='cls'?'group':dim)+'_filter';
 const CI_DEF={ministry:'',outreach:'',cls:'all'};
 let ciMinistryList=null;
-function ciLoad(mode){const s={};CI_DIMS.forEach(d=>{let v=null;try{v=localStorage.getItem(CI_KEY(mode,d))}catch(err){}s[d]=v==null?CI_DEF[d]:v});return s}
-const ciState={tap:ciLoad('tap'),search:ciLoad('search')};
-function ciSave(mode,dim,v){try{if(v===CI_DEF[dim])localStorage.removeItem(CI_KEY(mode,dim));else localStorage.setItem(CI_KEY(mode,dim),v)}catch(err){}}
+function ciLoad(){const s={};CI_DIMS.forEach(d=>{let v=null;try{v=localStorage.getItem(CI_KEY(d))}catch(err){}s[d]=v==null?CI_DEF[d]:v});return s}
+const ciState=ciLoad();
+function ciSave(dim,v){try{if(v===CI_DEF[dim])localStorage.removeItem(CI_KEY(dim));else localStorage.setItem(CI_KEY(dim),v)}catch(err){}}
 function ciOutreaches(members){return [...new Set((members||[]).map(m=>m&&m.outreach).filter(o=>typeof o==='string'&&o.trim()))].sort((a,b)=>a.localeCompare(b))}
 function ciMinistries(){return ciMinistryList?['None',...ciMinistryList]:null}
 // Returns a sanitized copy; a saved value that no longer exists falls back to All. Unknown lists (not loaded yet) keep the value.
@@ -1792,7 +1775,7 @@ if(r.outreach&&ctx.outreaches&&!ctx.outreaches.includes(r.outreach))r.outreach='
 if(!MG_BASE.some(x=>x[0]===r.cls))r.cls='all';
 return r}
 function ciCtx(){return {ministries:ciMinistries(),outreaches:allMembers.length?ciOutreaches(allMembers):null}}
-function ciEff(mode){const st=ciState[mode],r=ciValid(st,ciCtx());CI_DIMS.forEach(d=>{if(r[d]!==st[d]){st[d]=r[d];ciSave(mode,d,r[d])}});return r}
+function ciEff(){const st=ciState,r=ciValid(st,ciCtx());CI_DIMS.forEach(d=>{if(r[d]!==st[d]){st[d]=r[d];ciSave(d,r[d])}});return r}
 // Base set for a mode: every filter except the ones listed in skip. o={q,activeOnly,notHere,checked:Set}
 function ciBase(members,st,o,skip){skip=skip||[];let r=members||[];
 if(o.activeOnly)r=r.filter(m=>m.status==='active'||m.status==='Active');
@@ -1802,10 +1785,10 @@ if(st.outreach&&!skip.includes('outreach'))r=r.filter(m=>m.outreach===st.outreac
 if(o.notHere&&o.checked)r=r.filter(m=>!o.checked.has(m.id));
 return r}
 function ciApply(members,st,o){return filterByMemberGroup(ciBase(members,st,o),st.cls)}
-function ciOpts(mode){
-const tap=mode==='tap';const pills=document.querySelector(tap?'#modeTap .toggle-pill.active':'#modeSearch .toggle-pill.active');
-const si=document.getElementById('searchInput');
-return {activeOnly:tap,q:tap?'':(si?si.value:''),notHere:!!pills&&pills.dataset.show==='nothere',checked:new Set(todayAttendance.map(a=>a.memberId))}}
+function ciOpts(){
+const pill=document.querySelector('#modeTap .toggle-pill.active');
+const q=tapSearchInput.value.trim();
+return {activeOnly:!q,q,notHere:pill?.dataset.show==='nothere',checked:new Set(todayAttendance.map(a=>a.memberId))}}
 // Menu items with live counts; each count applies every other active filter.
 function ciItems(members,st,o,dim,ctx){
 if(dim==='cls'){const c=memberGroupCounts(ciBase(members,st,o));return MG_BASE.map(([k,l])=>({v:k,l,n:c[k]||0}))}
@@ -1818,8 +1801,8 @@ function ciMenuHTML(dim,items,sel){
 const ck='<svg class="fd-ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
 return `<div class="fd-h" aria-hidden="true">${mgEsc(CI_TITLE[dim])}</div>`+items.map((it,i)=>{const on=it.v===sel;const n=Number(it.n)||0;
 return `${i===1?'<div class="fd-sep" aria-hidden="true"></div>':''}<button type="button" role="option" class="fd-opt${n?'':' zero'}" data-v="${mgEsc(it.v)}" aria-selected="${on}" tabindex="${on?0:-1}" aria-label="${mgEsc(it.l)}, ${n} ${n===1?'member':'members'}"><span class="fd-t">${mgEsc(it.l)}</span><span class="fd-n">${n}</span>${ck}</button>`}).join('')}
-function ciSyncButtons(mode){const st=ciEff(mode);
-document.querySelectorAll(`.fd-btn[data-fd-mode="${mode}"]`).forEach(b=>{const dim=b.dataset.fdDim,v=st[dim],set=v!==CI_DEF[dim],lbl=ciLabel(dim,v);
+function ciSyncButtons(){const st=ciEff();
+document.querySelectorAll('#modeTap [data-fd-dim]').forEach(b=>{const dim=b.dataset.fdDim,v=st[dim],set=v!==CI_DEF[dim],lbl=ciLabel(dim,v);
 b.classList.toggle('is-set',set);const t=b.querySelector('.fd-lbl');if(t)t.textContent=lbl;
 b.setAttribute('aria-label',CI_TITLE[dim]+' filter: '+lbl);b.title=CI_TITLE[dim]+': '+lbl});
 return st}
@@ -1830,7 +1813,7 @@ const el=document.createElement('div');el.className='fd-pop';el.id='fdPop';el.se
 document.body.appendChild(scrim);document.body.appendChild(el);ciPop.el=el;ciPop.scrim=scrim;
 scrim.addEventListener('pointerdown',e=>{e.preventDefault();ciClose(false)});
 scrim.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();ciClose(false)});
-el.addEventListener('click',e=>{const o=e.target.closest('.fd-opt');if(!o||!ciPop.btn)return;const b=ciPop.btn;ciSelect(b.dataset.fdMode,b.dataset.fdDim,o.dataset.v);ciClose(true)});
+el.addEventListener('click',e=>{const o=e.target.closest('.fd-opt');if(!o||!ciPop.btn)return;const b=ciPop.btn;ciSelect(b.dataset.fdDim,o.dataset.v);ciClose(true)});
 el.addEventListener('keydown',e=>{const opts=[...el.querySelectorAll('.fd-opt')];const i=opts.indexOf(document.activeElement);
 if(e.key==='Escape'){e.preventDefault();ciClose(true)}
 else if(e.key==='Tab'){ciClose(false)}
@@ -1846,17 +1829,16 @@ if(h<=below||below>=above){if(h>below){el.style.maxHeight=Math.max(120,below)+'p
 else{if(h>above){el.style.maxHeight=Math.max(120,above)+'px';h=el.offsetHeight}top=r.top-gap-h;el.classList.add('up')}
 top=Math.max(m,Math.min(top,vh-h-m));el.style.left=Math.round(left)+'px';el.style.top=Math.round(top)+'px'}
 function ciOpen(btn){ciEnsurePop();if(ciPop.btn===btn){ciClose(true);return}ciClose(false);
-const mode=btn.dataset.fdMode,dim=btn.dataset.fdDim,st=ciEff(mode),ctx=ciCtx();const el=ciPop.el;
-el.innerHTML=ciMenuHTML(dim,ciItems(allMembers,st,ciOpts(mode),dim,ctx),st[dim]);
+const dim=btn.dataset.fdDim,st=ciEff(),ctx=ciCtx();const el=ciPop.el;
+el.innerHTML=ciMenuHTML(dim,ciItems(allMembers,st,ciOpts(),dim,ctx),st[dim]);
 el.setAttribute('aria-label',CI_TITLE[dim]+' filter');
 ciPop.btn=btn;btn.setAttribute('aria-expanded','true');if(!btn.id)btn.id='fdBtn'+Date.now();el.setAttribute('aria-labelledby',btn.id);
 ciPop.scrim.classList.add('show');ciPlace(btn,el);el.classList.add('show');
 const f=el.querySelector('.fd-opt[aria-selected="true"]')||el.querySelector('.fd-opt');if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest'})}}
 function ciClose(refocus){if(!ciPop.el||!ciPop.btn)return;const b=ciPop.btn;ciPop.btn=null;
 b.setAttribute('aria-expanded','false');ciPop.el.classList.remove('show');ciPop.scrim.classList.remove('show');if(refocus)b.focus({preventScroll:true})}
-function ciRefresh(mode){if(mode==='tap')renderAvatarGrid();else{const si=document.getElementById('searchInput');if(si)si.dispatchEvent(new Event('input'))}}
-function ciSelect(mode,dim,v){ciState[mode][dim]=v;ciSave(mode,dim,v);ciSyncButtons(mode);ciRefresh(mode)}
-document.querySelectorAll('.fd-btn[data-fd-mode]').forEach(b=>{
+function ciSelect(dim,v){ciState[dim]=v;ciSave(dim,v);renderAvatarGrid()}
+document.querySelectorAll('#modeTap [data-fd-dim]').forEach(b=>{
 b.addEventListener('click',e=>{e.stopPropagation();ciOpen(b)});
 b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(ciPop.btn!==b)ciOpen(b)}})});
 
@@ -1867,32 +1849,36 @@ const cut=new Date();cut.setDate(cut.getDate()-84);const cs=cut.getFullYear()+'-
 const seen={},rank={};
 try{(await dbGet('attendance')).forEach(a=>{if(!a||!a.memberId||!a.date||a.date<cs)return;const k=a.memberId+'|'+a.date;if(seen[k])return;seen[k]=1;rank[a.memberId]=(rank[a.memberId]||0)+1})}catch(e){}
 tapRankCache={at:Date.now(),rank};return rank}
+const tapCheckIns=new Set();
 async function renderAvatarGrid(){
-const st=ciSyncButtons('tap');
 const rank=await tapActivityRank();
-const filtered=ciApply(allMembers,st,ciOpts('tap')).slice().sort((a,b)=>(rank[b.id]||0)-(rank[a.id]||0)||String(a.name||'').localeCompare(String(b.name||'')));
+const st=ciSyncButtons();
+const opts=ciOpts();
+const filtered=ciApply(allMembers,st,opts).slice().sort((a,b)=>(rank[b.id]||0)-(rank[a.id]||0)||String(a.name||'').localeCompare(String(b.name||'')));
 document.getElementById('tapCount').textContent=`Showing ${filtered.length} ${filtered.length===1?'member':'members'}${st.cls!=='all'?' in '+mgLabel(st.cls):''}`;
 const grid=document.getElementById('avatarGrid');
+grid.classList.toggle('is-searching',!!opts.q);
 grid.innerHTML=filtered.map(m=>{
 const checked=todayAttendance.find(a=>a.memberId===m.id);
 const isNew=isNewOrReturning(m);
 const fn=String(m.name||'').replace(/[&"<>]/g,c=>({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'})[c]);
 return `<div class="avatar-grid-item${checked?' checked':''}" data-id="${m.id}" title="${fn}" aria-label="${fn}" role="button">
 <div class="avatar" style="background:${getAvatarColor(m.name)}">${getInitials(m.name)}${avImg(m)}${checked?'<div class="check-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="var(--on-fill)" stroke-width="3"/></svg></div>':''}${isNew?'<div class="check-badge" style="background:var(--warning);left:-2px;right:auto"><span style="font-size:7px;font-weight:700;color:var(--bg)">N</span></div>':''}</div>
-<div class="name">${m.name.split(' ')[0]}</div></div>`;
+<div class="name">${opts.q?fn:mgEsc(m.name.split(' ')[0])}</div></div>`;
 }).join('');
-const _ciLock={};
 grid.querySelectorAll('.avatar-grid-item').forEach(item=>{
 item.addEventListener('click',async()=>{
-const id=item.dataset.id;if(_ciLock[id])return;const member=allMembers.find(m=>m.id===id);
+const id=item.dataset.id;if(tapCheckIns.has(id))return;const member=allMembers.find(m=>m.id===id);
 if(todayAttendance.find(a=>a.memberId===id)){showToast(`${member.name} already checked in`,'warning');return}
-_ciLock[id]=true;try{
+if(!member)return;
+tapCheckIns.add(id);try{
 const ok2=await checkInMember(member);if(ok2===false)return;
 playBeep();showToast(`${member.name} checked in!`);
+if(!item.isConnected||ciOpts().notHere){renderAvatarGrid();return}
 item.classList.add('checked');
 const av=item.querySelector('.avatar');av.style.animation='checkPulse 0.6s';
 av.insertAdjacentHTML('beforeend','<div class="check-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="var(--on-fill)" stroke-width="3"/></svg></div>');
-}finally{delete _ciLock[id]}});
+}finally{tapCheckIns.delete(id)}});
 });
 }
 
@@ -1901,35 +1887,21 @@ document.querySelectorAll('#modeTap .toggle-pill').forEach(p=>p.addEventListener
 document.querySelectorAll('#modeTap .toggle-pill').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');renderAvatarGrid();
 }));
 
-let searchTimeout;
-document.getElementById('searchInput').addEventListener('input',(e)=>{
-clearTimeout(searchTimeout);searchTimeout=setTimeout(()=>{
-const q=e.target.value.toLowerCase().trim();const res=document.getElementById('searchResults');
-if(!q){res.innerHTML='';return}
-const sSt=ciSyncButtons('search');
-let matches=ciApply(allMembers,sSt,ciOpts('search'));
-matches=matches.slice(0,10);
-res.innerHTML=matches.map(m=>{
-const checked=todayAttendance.find(a=>a.memberId===m.id);
-return `<div class="search-result-item" data-id="${m.id}">${createAvatar(m,'small')}<div class="info"><div class="name">${m.name}</div><div class="sub">${m.dgroup}${m.ministry?' / '+m.ministry:''}${checked?' - Already here':''}</div></div></div>`;
-}).join('');
-res.querySelectorAll('.search-result-item').forEach(item=>{
-item.addEventListener('click',async()=>{
-const id=item.dataset.id;const member=allMembers.find(m=>m.id===id);
-if(todayAttendance.find(a=>a.memberId===id)){showToast(`${member.name} already checked in`,'warning');return}
-const ok3=await checkInMember(member);if(ok3===false)return;
-playBeep();showToast(`${member.name} checked in!`);
-e.target.value='';res.innerHTML='';
+const tapSearchBtn=document.getElementById('tapSearchBtn');
+const tapSearchField=document.getElementById('tapSearchField');
+const tapSearchInput=document.getElementById('tapSearchInput');
+tapSearchBtn.addEventListener('click',()=>{
+const open=tapSearchField.hidden;
+tapSearchField.hidden=!open;
+tapSearchBtn.setAttribute('aria-expanded',String(open));
+tapSearchBtn.classList.toggle('is-set',open);
+if(open)tapSearchInput.focus();
+else{tapSearchInput.value='';tapSearchBtn.focus();renderAvatarGrid()}
 });
+tapSearchInput.addEventListener('input',renderAvatarGrid);
+tapSearchInput.addEventListener('keydown',e=>{
+if(e.key==='Escape'){e.preventDefault();tapSearchBtn.click()}
 });
-},200);
-});
-document.querySelectorAll('#modeSearch .toggle-pill').forEach(p=>p.addEventListener('click',(e)=>{
-document.querySelectorAll('#modeSearch .toggle-pill').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');
-document.getElementById('searchInput').dispatchEvent(new Event('input'));
-}));
-
-
 
 function showModal(type,data=null){
 const overlay=document.getElementById('modalOverlay');const content=document.getElementById('modalContent');
@@ -2347,7 +2319,7 @@ return val?JSON.parse(val):['Abraham','Admin','Children','Christian Education','
 }
 async function saveMinistries(list){await setSetting('ministries',JSON.stringify(list));populateMinistryDropdowns(list)}
 function populateMinistryDropdowns(list){
-ciMinistryList=Array.isArray(list)?list.slice():null;ciSyncButtons('tap');ciSyncButtons('search');
+ciMinistryList=Array.isArray(list)?list.slice():null;ciSyncButtons();
 ['memberMinistryFilter','memMinistry'].forEach(id=>{
 const el=document.getElementById(id);if(!el)return;
 const val=el.value;
@@ -2913,8 +2885,9 @@ if(json.success){closeModal();notify('Report sent','done')}else{notify(json.erro
 
 // === APP VERSION & CHANGELOG ===
 function initCollapse(cardId,headId,key){const card=document.getElementById(cardId),head=document.getElementById(headId);if(!card||!head||head.dataset.bound)return;head.dataset.bound='1';const apply=c=>{card.classList.toggle('mb-collapsed',c);head.setAttribute('aria-expanded',String(!c))};let saved=null;try{saved=localStorage.getItem(key)}catch(err){}apply(saved!=='0');const toggle=()=>{const c=!card.classList.contains('mb-collapsed');apply(c);try{localStorage.setItem(key,c?'1':'0')}catch(err){}};head.addEventListener('click',toggle);head.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '||ev.key==='Spacebar'){ev.preventDefault();toggle()}})}
-const APP_VERSION='1.9.11';
+const APP_VERSION='1.9.12';
 const CHANGELOG=[
+{version:'1.9.12',date:'November 29, 2026',changes:[{type:'Improve',text:'Search for members right in Quick Tap. The photo grid updates as you type and uses the same attendance filters.'}]},
 {version:'1.9.10',date:'November 7, 2026',changes:[{type:'Fix',text:'Swiping between tabs works anywhere on Members; a sideways-scrolling row only takes the swipe while it can still scroll that way'}]},
 {version:'1.9.9',date:'November 7, 2026',changes:[{type:'Improve',text:'Redesigned notifications: a calm dark bar with a clear icon for success, warning, error and info, no more colored stripe or progress line'},{type:'Improve',text:'Notifications can be dismissed with the close button or a swipe down, and errors stay on screen longer'}]},
 {version:'1.9.8',date:'November 7, 2026',changes:[{type:'Fix',text:'Updates now load right away: the app checks for a new version on open and reloads itself once it is installed'}]},
@@ -3191,7 +3164,6 @@ const url=await getSetting('scriptUrl');
 if(!navigator.onLine){notify('Offline. Showing saved data','offline')}
 else if(!url){showToast('Set the Script URL in Settings first','warning')}
 else{if(window._swReg)window._swReg.update().catch(()=>{});lastMemberSync=0;await autoSync();
-if(currentTab==='tabCheckin'&&currentMode==='search'){const si=document.getElementById('searchInput');if(si)si.dispatchEvent(new Event('input'))}
 if(currentTab==='tabMembers')renderMemberList();
 if(currentTab==='tabReports')await renderReports();
 if(currentTab==='tabSettings'){loadSettings();renderAdminCheckins();renderUnclassified();if(typeof loadPendingDevices==='function')loadPendingDevices()}
